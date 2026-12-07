@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell result-shell">
+        <section class="result-card">
+            <p class="eyebrow">SVM prediction</p>
+            <div class="prediction-badge">{{ prediction }}</div>
+            <h1>Likely shopping mode</h1>
+            <p class="confidence">Prediction confidence: <strong>{{ '%.1f'|format(probability * 100) }}%</strong></p>
+
+            {% if probabilities %}
+            <div class="probability-list">
+                {% for label, score in probabilities.items() %}
+                <div class="probability-row">
+                    <div class="probability-meta">
+                        <span>{{ label }}</span>
+                        <span>{{ '%.1f'|format(score * 100) }}%</span>
+                    </div>
+                    <div class="probability-track">
+                        <div class="probability-fill" style="width: {{ '%.1f'|format(score * 100) }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <a class="back-button" href="{{ url_for('index') }}">Try another prediction</a>
+        </section>
+    </main>
+</body>
+</html>

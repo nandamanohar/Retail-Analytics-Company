@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Shopping Mode Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Retail Analytics</p>
+                <h1>Shopping mode predictor</h1>
+                <p class="subtitle">Estimate whether a customer is more likely to shop online, offline, or through both channels.</p>
+            </div>
+        </section>
+
+        <form class="prediction-form" action="{{ url_for('predict') }}" method="post">
+            <section class="form-section">
+                <h2>Customer profile</h2>
+                <div class="form-grid">
+                    <label>Age
+                        <input type="number" name="Age" min="18" max="100" value="30" required>
+                    </label>
+                    <label>Gender
+                        <select name="Gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </label>
+                    <label>Occupation
+                        <select name="Occupation_Status" required>
+                            <option value="Employed full-time">Employed full-time</option>
+                            <option value="Employed part-time">Employed part-time</option>
+                            <option value="Student">Student</option>
+                            <option value="Unemployed">Unemployed</option>
+                            <option value="Retired">Retired</option>
+                        </select>
+                    </label>
+                    <label>Monthly income
+                        <select name="Monthly_Income_Range" required>
+                            <option value="Under $1,000">Under $1,000</option>
+                            <option value="$1,000-3,000">$1,000-$3,000</option>
+                            <option value="$3,000-5,000">$3,000-$5,000</option>
+                            <option value="$5,000+">$5,000+</option>
+                        </select>
+                    </label>
+                    <label>Primary device
+                        <select name="Primary_Device" required>
+                            <option value="Smartphone">Smartphone</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Desktop">Desktop</option>
+                            <option value="Tablet">Tablet</option>
+                        </select>
+                    </label>
+                    <label>Shopping location
+                        <select name="Shop_Most_Where" required>
+                            <option value="Equal mix">Equal mix</option>
+                            <option value="In-store only">In-store only</option>
+                            <option value="Online only">Online only</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Shopping behavior</h2>
+                <div class="form-grid">
+                    <label>Online shopping frequency
+                        <select name="Online_Shopping_Frequency" required>
+                            <option value="Occasionally">Occasionally</option>
+                            <option value="Often">Often</option>
+                            <option value="Always">Always</option>
+                            <option value="Never">Never</option>
+                        </select>
+                    </label>
+                    <label>Preferred platform
+                        <select name="Preferred_Platform" required>
+                            <option value="Local e-commerce">Local e-commerce</option>
+                            <option value="Global marketplace (Amazon etc.)">Global marketplace</option>
+                            <option value="Brand websites">Brand websites</option>
+                            <option value="Physical stores">Physical stores</option>
+                        </select>
+                    </label>
+                    <label>Top spending category
+                        <select name="Top_Spending_Category" required>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Groceries">Groceries</option>
+                            <option value="Beauty & personal care">Beauty & personal care</option>
+                            <option value="Books">Books</option>
+                        </select>
+                    </label>
+                    <label>Monthly non-essential spend
+                        <select name="Avg_Monthly_Spend_NonEssentials" required>
+                            <option value="Under $50">Under $50</option>
+                            <option value="$50-150">$50-$150</option>
+                            <option value="$150-300">$150-$300</option>
+                            <option value="$300-500">$300-$500</option>
+                            <option value="$500+">$500+</option>
+                        </select>
+                    </label>
+                    <label>Payment method
+                        <select name="Preferred_Payment_Method" required>
+                            <option value="Digital wallet">Digital wallet</option>
+                            <option value="Credit Card">Credit card</option>
+                            <option value="Debit Card">Debit card</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </label>
+                    <label>Uses BNPL
+                        <select name="Uses_BNPL_Installments" required>
+                            <option value="No, never">No, never</option>
+                            <option value="Yes, occasionally">Yes, occasionally</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <button class="submit-button" type="submit">Predict shopping mode</button>
+        </form>
+    </main>
+</body>
+</html>
